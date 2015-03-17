@@ -1,5 +1,5 @@
 Welcome to the ccdproc wiki!
+ 
+## Developer Notes
 
-==Developer Notes==
-
-* [Creating a new release]
+* [[Creating a new release]]
