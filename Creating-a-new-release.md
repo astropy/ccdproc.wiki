@@ -92,6 +92,8 @@ Assuming you have already registered the project on pypi, doing a release is rea
 
 + `python setup.py sdist upload`
 
+Prior to running this though, switch back to the commit that you have tagged for this release so that the version is set correctly in setup.py
+
 ## Generating docs for the new release on ReadTheDocs
 
 You will need to log in to readthedocs.org, go to the project's administrative page, and, in the "Version" part of the settings, select the new release you've made to force it to be built.
