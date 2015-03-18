@@ -28,7 +28,7 @@ If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.
 + Change ``VERSION`` in ``setup.py`` to the version number (e.g. ``0.2`` or ``1.0``)
 + Edit the release date in `CHANGES.rst` and
 + Commit this change to git.
-+ Tag commit with version number (e.g. ``v0.2``) ``git tag v0.2``
++ Tag commit with version number (e.g. ``v0.2``): ``git tag v0.2``
 + Change ``VERSION`` back to dev (e.g. ``0.3.dev`` or ``1.1.dev``)...**do not forget** the dot (`.`) before `dev`!  At the very least, the minor version number should increase by one.
 + Create branch named, e.g. ``v0.2.x``, on the commit tagged with the version number (e.g. ``0.2``)
 
