@@ -21,15 +21,15 @@ Development versions should have a version like `X.Y.Z.dev`; note that the `.` b
 
 #### For a new major or minor version
 
-If you are releasing a brand new major version (e.g. `1.0`) or minor versio (e.g. `0.2`) for which there hasn't been a previous release the first step is to create a new commit on `master` with the version number for the release. That commit will also become the root of the branch for the release. Right after that you want another commit setting the version on `master` to the development version of whatever the new next major or minor version will be.
+If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.g. `0.2`) for which there hasn't been a previous release the first step is to create a new commit on `master` with the version number for the release. That commit will also become the root of the branch for the release. Right after that you want another commit setting the version on `master` to the development version of whatever the new next major or minor version will be.
 
 **On the local master branch:**
 
 + Change ``VERSION`` in ``setup.py`` to the version number (e.g. ``0.2`` or ``1.0``)
 + Edit the release date in `CHANGES.rst` and
 + Commit this change to git.
-+ Tag commit with version number (e.g. ``0.2``)
-+ Change ``VERSION`` back to dev (e.g. ``0.3.dev`` or ``1.1.dev``)...**do not forget** the dot (`.`) before `dev`!
++ Tag commit with version number (e.g. ``v0.2``) ``git tag v0.2``
++ Change ``VERSION`` back to dev (e.g. ``0.3.dev`` or ``1.1.dev``)...**do not forget** the dot (`.`) before `dev`!  At the very least, the minor version number should increase by one.
 + Create branch named, e.g. ``v0.2.x``, on the commit tagged with the version number (e.g. ``0.2``)
 
 **On your new version branch:**
