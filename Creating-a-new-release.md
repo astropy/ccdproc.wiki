@@ -25,6 +25,7 @@ If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.
 
 **On the local master branch:**
 
++ Check that the lastest version of astropy_helpers is being used.
 + Change ``VERSION`` in ``setup.py`` to the version number (e.g. ``0.2`` or ``1.0``)
 + Edit the release date in `CHANGES.rst` and
 + Commit this change to git.
