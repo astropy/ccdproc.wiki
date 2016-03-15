@@ -89,6 +89,12 @@ for the next patch release.
 
 ## publishing on pypi
 
+Prior to doing this, check that the tar file will build appropriately and contains everything that you do want.  So run:
+
++ `python setup.py sdist`
+
+And then check the resultant tarfile. 
+
 Assuming you have already registered the project on pypi, doing a release is really easy:
 
 + `python setup.py sdist upload`
