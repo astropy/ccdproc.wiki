@@ -46,7 +46,7 @@ The change log is in `CHANGES.rst`. It should contain any user-facing changes bu
 git log --grep="Merge" v1.1.0..HEAD
 ```
 
-#### For a new major or minor version
+### For a new major or minor version
 
 If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.g. `0.2`) for which there hasn't been a previous release the first step is to create a new commit on `master` with the version number for the release. That commit will also become the root of the branch for the release. Right after that you want another commit setting the version on `master` to the development version of whatever the new next major or minor version will be.
 
@@ -64,7 +64,7 @@ If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.
 + Change the version number on that branch to, e.g.  ``v0.2.1.dev`` or ``v1.0.1.dev``
 + Commit that change to the version branch
 
-#### For a patch release
+### For a patch release
 
 If you are doing a patch release it is presumably because there are bugs you have fixed on master that are important enough to warrant fixing on a release you have already made. If the changes you want to introduce add new functionality  or change the API you should do a major or minor release instead of a patch...take a look at [semantic versioning](http://semver.org/) for guidance.
 
