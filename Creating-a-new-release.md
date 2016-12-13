@@ -4,6 +4,8 @@
 
 There are a few parts to this:
 
++ Check the list of contributors in `AUTHORS.rst`
++ Check the changelog in `CHANGES.rst`
 + A few commits/branches/tags to make in your local git repo.
 + Tests of the branch/release to run on *your personal fork* of the repo on github.
 + Commits to the main astropy repo for the project (or other "main" repo).
