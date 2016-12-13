@@ -1,6 +1,4 @@
-# ccdproc
-
-## How to do a release of ccdproc
+# How to do a release of ccdproc
 
 There are a few parts to this:
 
@@ -19,7 +17,7 @@ Version numbers should be `X.Y.Z`, where `X` is the major version, `Y` is the mi
 
 Development versions should have a version like `X.Y.Z.dev`; note that the `.` before `dev` is **very important**. Leave out that `.` and `astropy_helpers` will choke on anything it tries to do with the package.
 
-### In your local copy of the repo
+## In your local copy of the repo
 
 #### For a new major or minor version
 
