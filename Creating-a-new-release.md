@@ -19,6 +19,21 @@ Development versions should have a version like `X.Y.Z.dev`; note that the `.` b
 
 ## In your local copy of the repo
 
+#### Check the list of contributors
+
+The current list of contributors is in `AUTHORS.rst`. You can check the git log for contributors since the last release with this: `git shortlog -s -n v1.1.0..HEAD`
+
+The version specification part can be omitted if you want to see all of the contributors. These people are contributors to the Astropy package template but have not made separate contributions to `ccdproc` so we have not listed them in `AUTHORS.rst`:
+
+* Thomas Robitaille
+* Michael Droettboom
+* Erik M. Bray 
+* Larry Bradley
+* Wolfgang Kerzendorf 
+* Benjamin Alan Weaver 
+
+If the same person shows up twice in the log under slightly different names (e.g. `Matt Craig` vs `Matthew Craig` you can set which name is displayed in the short log by editing the `.mailmap` file.
+
 #### For a new major or minor version
 
 If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.g. `0.2`) for which there hasn't been a previous release the first step is to create a new commit on `master` with the version number for the release. That commit will also become the root of the branch for the release. Right after that you want another commit setting the version on `master` to the development version of whatever the new next major or minor version will be.
