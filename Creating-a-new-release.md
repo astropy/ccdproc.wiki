@@ -21,7 +21,11 @@ Development versions should have a version like `X.Y.Z.dev`; note that the `.` b
 
 #### Check the list of contributors
 
-The current list of contributors is in `AUTHORS.rst`. You can check the git log for contributors since the last release with this: `git shortlog -s -n v1.1.0..HEAD`
+The current list of contributors is in `AUTHORS.rst`. You can check the git log for contributors since the last release with this (replace the starting version with the last release): 
+
+```
+git shortlog -s -n v1.1.0..HEAD
+``` 
 
 The version specification part can be omitted if you want to see all of the contributors. These people are contributors to the Astropy package template but have not made separate contributions to `ccdproc` so we have not listed them in `AUTHORS.rst`:
 
@@ -33,6 +37,14 @@ The version specification part can be omitted if you want to see all of the cont
 * Benjamin Alan Weaver 
 
 If the same person shows up twice in the log under slightly different names (e.g. `Matt Craig` vs `Matthew Craig` you can set which name is displayed in the short log by editing the `.mailmap` file.
+
+#### Check the change log
+
+The change log is in `CHANGES.rst`. It should contain any user-facing changes but should not contain any changes that are purely internal. A quick way to generate of list of the changes merged since the last release (assuming that all changes were introduced by merging pull requests, which should be the case) is:
+
+```
+git log --grep="Merge" v1.1.0..HEAD
+```
 
 #### For a new major or minor version
 
