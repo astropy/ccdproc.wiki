@@ -38,10 +38,6 @@ The version specification part can be omitted if you want to see all of the cont
 
 If the same person shows up twice in the log under slightly different names (e.g. `Matt Craig` vs `Matthew Craig` you can set which name is displayed in the short log by editing the `.mailmap` file.
 
-### Update the Author List on ASCL
-
-Check the author list for the [ccdproc entry on ASCL](http://ascl.net/1510.007) and edit if appropriate.
-
 #### Check the change log
 
 The change log is in `CHANGES.rst`. It should contain any user-facing changes but should not contain any changes that are purely internal. A quick way to generate of list of the changes merged since the last release (assuming that all changes were introduced by merging pull requests, which should be the case) is:
@@ -106,6 +102,10 @@ for the next patch release.
 + Commit this change.
 + Tag that commit with the release number
 + Edit the release number in ``setup.py`` to the development version, e.g. ``0.2.2.dev``.
+
+## Update the Author List on ASCL
+
+Check the author list for the [ccdproc entry on ASCL](http://ascl.net/1510.007) and edit if appropriate.
 
 ## Testing/pushing to github
 
