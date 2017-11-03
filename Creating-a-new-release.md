@@ -134,7 +134,7 @@ Prior to running this though, switch back to the commit that you have tagged for
 
 ## Update the conda package
 
-Open a pull request at [conda-channel-astropy](https://github.com/astropy/conda-channel-astropy) to update the version number in `requirements.yml`.
+Open a pull request at the [conda-forge ccdproc feedstock](https://github.com/conda-forge/ccdproc-feedstock) updating the version and checksum.
 
 ## Generating docs for the new release on ReadTheDocs
 
