@@ -17,6 +17,10 @@ Version numbers should be `X.Y.Z`, where `X` is the major version, `Y` is the mi
 
 Development versions should have a version like `X.Y.Z.dev`; note that the `.` before `dev` is **very important**. Leave out that `.` and `astropy_helpers` will choke on anything it tries to do with the package.
 
+### Zenodo DOI
+
+For a DOI to automatically be issued, it must be turned on for this repository for you.  Directions for how to do this are available [here](https://guides.github.com/activities/citable-code/).
+
 ## In your local copy of the repo
 
 #### Check the list of contributors
