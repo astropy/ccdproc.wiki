@@ -132,7 +132,7 @@ And then check the resultant tarfile.
 
 Assuming you have already registered the project on pypi, doing a release is really easy:
 
-+ `python setup.py sdist upload`
++ `twine upload dist/*`
 
 Prior to running this though, switch back to the commit that you have tagged for this release so that the version is set correctly in setup.py
 
