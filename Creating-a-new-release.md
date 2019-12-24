@@ -13,7 +13,7 @@ The details of what you do depend a bit on whether you are releasing a major, mi
 
 ### About version numbering
 
-Version numbers should be `X.Y.Z`, where `X` is the major version, `Y` is the minor version and `Z` is the patch version. `Z` may be omitted for the first release of a minor or major version (e.g. `0.2` instead of `0.2.0`). Versions should follow, at least roughly, [semantic versioning](http://semver.org/).
+Version numbers should be `X.Y.Z`, where `X` is the major version, `Y` is the minor version and `Z` is the patch version. `Z` should be included for even first release of a minor or major version when it will be `0` (e.g. `0.2.0` instead of `0.2`). Versions should follow, at least roughly, [semantic versioning](http://semver.org/).
 
 Development versions should have a version like `X.Y.Z.dev`; note that the `.` before `dev` is **very important**. Leave out that `.` and `astropy_helpers` will choke on anything it tries to do with the package.
 
@@ -56,19 +56,14 @@ If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.
 
 **On the local master branch:**
 
-+ Check that the lastest version of astropy_helpers is being used.
-+ Change ``VERSION`` in ``setup.py`` to the version number (e.g. ``0.2`` or ``1.0``)
-+ Edit the release date in `CHANGES.rst` and
-+ Commit this change to git.
-+ Tag commit with version number (e.g. ``v0.2``): ``git tag v0.2``
-+ Change ``VERSION`` back to dev (e.g. ``0.3.dev`` or ``1.1.dev``)...**do not forget** the dot (`.`) before `dev`!  At the very least, the minor version number should increase by one.
-+ Create branch named, e.g. ``v0.2.x``, on the commit tagged with the version number (e.g. ``0.2``)
-
-**On your new version branch:**
-+ Change the version number on that branch to, e.g.  ``v0.2.1.dev`` or ``v1.0.1.dev``
-+ Commit that change to the version branch
++ Edit the release date in `CHANGES.rst` and...
++ ...commit this change to git.
++ Tag commit with version number (e.g. ``2.1.0``): ``git tag 2.1.0``
++ If multiple release branches will be maintained, make a new branch named, e.g. ``v2.1.x``, on the commit tagged with the version number (e.g. ``2.1.0``)
 
 ### For a patch release
+
+*This is only different from a major/minor release if patch releases are done from a separate branch; in `ccdproc` that is really not necessary because we do not do an LTS release.*
 
 If you are doing a patch release it is presumably because there are bugs you have fixed on master that are important enough to warrant fixing on a release you have already made. If the changes you want to introduce add new functionality  or change the API you should do a major or minor release instead of a patch...take a look at [semantic versioning](http://semver.org/) for guidance.
 
@@ -100,12 +95,10 @@ git cherry-pick -m 1 26b6050  #  <======= the -m 1 selects master as the referen
 
 **Done with cherry-picking? Next steps are:**
 + Push this updated branch to *your* github account and see if the tests pass.
-+ Edit the revision number in ``setup.py`` to, e.g. ``0.2.1``
 + Edit the release date in ``CHANGES.rst`` and add a new section
 for the next patch release.
 + Commit this change.
 + Tag that commit with the release number
-+ Edit the release number in ``setup.py`` to the development version, e.g. ``0.2.2.dev``.
 
 ## Update the Author List on ASCL
 
@@ -116,11 +109,12 @@ Check the author list for the [ccdproc entry on ASCL](http://ascl.net/1510.007) 
 **Push the change to your github account:**
 + Push here first so that travis tests can run(you may need to configure a travis account to run on pushes to your fork...don't push to astropy without testing the changes first)
 + Since these changes are not done as a pull request you really, really should test them on your fork first!
++ If  only change really is setting the release date you could *maybe* skip this step.
 
 **After tests pass push changes to the astropy github account:**
-+ The details of this command depend on how you've set up github authentication.
-+ To push the changes on master:  ``git push -v --tags https://github.com/astropy/ccdproc.git master:master``
-+ To push the commits on the new branch (the ``v0.2.x`` branch in this example):  ``git push -v --tags https://github.com/astropy/ccdproc.git v0.2.x:v0.2.x``
++ To push the code changes on master:  ``git push -v https://github.com/astropy/ccdproc.git master:master``
++ To push the new tag to master (please push *only* the tag for this release): ``git push -v https://github.com/astropy/ccdproc.git 2.1.0``
++ If you made a new branch, push that branch (the ``2.1.x`` branch in this example):  ``git push -v https://github.com/astropy/ccdproc.git v2.1.x:v2.1.x``
 
 ## publishing on pypi
 
@@ -143,3 +137,8 @@ Open a pull request at the [conda-forge ccdproc feedstock](https://github.com/co
 ## Generating docs for the new release on ReadTheDocs
 
 You will need to log in to readthedocs.org, go to the project's administrative page, and, in the "Version" part of the settings, select the new release you've made to force it to be built.
+
+## Get ready for the next release
+
++ Add a new changelog section for the next release.
++ Commit this change.
