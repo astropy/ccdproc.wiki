@@ -35,7 +35,7 @@ The version specification part can be omitted if you want to see all of the cont
 
 * Thomas Robitaille
 * Michael Droettboom
-* Erik M. Bray 
+* E. M. Bray 
 * Wolfgang Kerzendorf 
 * Benjamin Alan Weaver 
 
