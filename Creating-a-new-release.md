@@ -131,11 +131,11 @@ Prior to running this though, switch back to the commit that you have tagged for
 
 ## Update the conda package
 
-Open a pull request at the [conda-forge ccdproc feedstock](https://github.com/conda-forge/ccdproc-feedstock) updating the version and checksum.
+Open a pull request at the [conda-forge ccdproc feedstock](https://github.com/conda-forge/ccdproc-feedstock), updating the version and checksum, or wait for the auto-tick bot to open the PR and merge it.
 
 ## Generating docs for the new release on ReadTheDocs
 
-You will need to log in to readthedocs.org, go to the project's administrative page, and, in the "Version" part of the settings, select the new release you've made to force it to be built.
+This should no longer take a separate step. Just in case it is not showing up: You will need to log in to readthedocs.org, go to the project's administrative page, and, in the "Version" part of the settings, select the new release you've made to force it to be built.
 
 ## Get ready for the next release
 
