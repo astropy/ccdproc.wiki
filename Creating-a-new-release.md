@@ -17,6 +17,8 @@ Version numbers should be `X.Y.Z`, where `X` is the major version, `Y` is the mi
 
 Development versions should have a version like `X.Y.Z.dev`; note that the `.` before `dev` is **very important**. Leave out that `.` and `astropy_helpers` will choke on anything it tries to do with the package.
 
+**_Version numbers in tags should not contain a leading `v`._**
+
 ### Zenodo DOI
 
 For a DOI to automatically be issued, it must be turned on for this repository for you.  Directions for how to do this are available [here](https://guides.github.com/activities/citable-code/).
@@ -28,7 +30,7 @@ For a DOI to automatically be issued, it must be turned on for this repository f
 The current list of contributors is in `AUTHORS.rst`. You can check the git log for contributors since the last release with this (replace the starting version with the last release): 
 
 ```
-git shortlog -s -n v1.1.0..HEAD
+git shortlog -s -n 2.1.0..HEAD
 ``` 
 
 The version specification part can be omitted if you want to see all of the contributors. These people are contributors to the Astropy package template but have not made separate contributions to `ccdproc` so we have not listed them in `AUTHORS.rst`:
@@ -46,7 +48,7 @@ If the same person shows up twice in the log under slightly different names (e.g
 The change log is in `CHANGES.rst`. It should contain any user-facing changes but should not contain any changes that are purely internal. A quick way to generate of list of the changes merged since the last release (assuming that all changes were introduced by merging pull requests, which should be the case) is:
 
 ```
-git log --grep="Merge" v1.1.0..HEAD
+git log --grep="Merge" 2.2.0..HEAD
 ```
 
 ### For a new major or minor version
@@ -58,7 +60,8 @@ If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.
 + Edit the release date in `CHANGES.rst` and...
 + ...commit this change to git.
 + Tag commit with version number (e.g. ``2.1.0``): ``git tag 2.1.0``
-+ If multiple release branches will be maintained, make a new branch named, e.g. ``v2.1.x``, on the commit tagged with the version number (e.g. ``2.1.0``)
+    - **_Version numbers in tags should not contain a leading `v`._**
++ If multiple release branches will be maintained, make a new branch named, e.g. ``2.1.x``, on the commit tagged with the version number (e.g. ``2.1.0``)
 
 ### For a patch release
 
@@ -70,7 +73,7 @@ The first time you do this you may want to *try it on a temporary branch* so tha
 
 **Identify the fixes you want to apply:**
 + If you have been tagging issues/pull requests in some consistent way (e.g. with the tag ``affects-release``) this isn't too hard...just filter for those pull requests on github. If you haven't been tagging you will need to dig through the commit history.
-+ Either way, the commits from master that you want ot apply to the release are the *merge* commits for the issue/pull request you want to patch for. This allows you to apply the fix in a single commit.
++ Either way, the commits from master that you want to apply to the release are the *merge* commits for the issue/pull request you want to patch for. This allows you to apply the fix in a single commit.
 + Check out the branch you are patching (e.g. ``v0.2.x)``) if you haven't yet.
 + The idea is to ``git cherry-pick`` the merge commits from master and apply them to the development branch. The only wrinkle has to do with telling `git` which of the two parents that went into the merge commit is the one to use for generating the difference that will be applied to fixing your  version branch....much more detail below:
 
@@ -113,7 +116,7 @@ Check the author list for the [ccdproc entry on ASCL](http://ascl.net/1510.007) 
 **After tests pass push changes to the astropy github account:**
 + To push the code changes on master:  ``git push -v https://github.com/astropy/ccdproc.git master:master``
 + To push the new tag to master (please push *only* the tag for this release): ``git push -v https://github.com/astropy/ccdproc.git 2.1.0``
-+ If you made a new branch, push that branch (the ``2.1.x`` branch in this example):  ``git push -v https://github.com/astropy/ccdproc.git v2.1.x:v2.1.x``
++ If you made a new branch, push that branch (the ``2.1.x`` branch in this example):  ``git push -v https://github.com/astropy/ccdproc.git 2.1.x:2.1.x``
 
 ## publishing on pypi
 
