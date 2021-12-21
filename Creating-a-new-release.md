@@ -17,7 +17,9 @@ Version numbers should be `X.Y.Z`, where `X` is the major version, `Y` is the mi
 
 Development versions should have a version like `X.Y.Z.dev`; note that the `.` before `dev` is **very important**. Leave out that `.` and `astropy_helpers` will choke on anything it tries to do with the package.
 
-**_Version numbers in tags should not contain a leading `v`._**
++ **_Version numbers in tags should not contain a leading `v`._**
++ **_Version numbers should always include all three number (e.g. `2.3.0` not `2.3`, and 
+  `3.0.0` not `3` or `3.1`._**
 
 ### Zenodo DOI
 
