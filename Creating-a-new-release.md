@@ -55,9 +55,9 @@ git log --grep="Merge" 2.2.0..HEAD
 
 ### For a new major or minor version
 
-If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.g. `0.2`) for which there hasn't been a previous release the first step is to create a new commit on `master` with the version number for the release. That commit will also become the root of the branch for the release. Right after that you want another commit setting the version on `master` to the development version of whatever the new next major or minor version will be.
+If you are releasing a brand new major version (e.g. `1.0`) or minor version (e.g. `0.2`) for which there hasn't been a previous release the first step is to create a new commit on `main` with the version number for the release. That commit will also become the root of the branch for the release. Right after that you want another commit setting the version on `main` to the development version of whatever the new next major or minor version will be.
 
-**On the local master branch:**
+**On the local `main` branch:**
 
 + Edit the release date in `CHANGES.rst` and...
 + ...commit this change to git.
