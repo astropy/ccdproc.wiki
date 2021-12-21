@@ -5,7 +5,7 @@ There are a few parts to this:
 + Check the list of contributors in `AUTHORS.rst`
 + Check the changelog in `CHANGES.rst`
 + A few commits/branches/tags to make in your local git repo.
-+ Tests of the branch/release to run on *your personal fork* of the repo on github.
++ *[optional, if possible]* Tests of the branch/release to run on *your personal fork* of the repo on github.
 + Commits to the main astropy repo for the project (or other "main" repo).
 + Upload to pypi
 
@@ -23,7 +23,7 @@ Development versions should have a version like `X.Y.Z.dev`; note that the `.` b
 
 ### Zenodo DOI
 
-For a DOI to automatically be issued, it must be turned on for this repository for you.  Directions for how to do this are available [here](https://guides.github.com/activities/citable-code/).
+For a DOI to automatically be issued, it must be turned on for this repository for you **AND** you have to do a github release. Simply making a new tag will not trigger creation of the Zenodo entry.  Directions for how to do this are available [here](https://guides.github.com/activities/citable-code/).
 
 ## In your local copy of the repo
 
@@ -111,22 +111,22 @@ Check the author list for the [ccdproc entry on ASCL](http://ascl.net/1510.007) 
 ## Testing/pushing to github
 
 **Push the change to your github account:**
-+ Push here first so that travis tests can run(you may need to configure a travis account to run on pushes to your fork...don't push to astropy without testing the changes first)
++ Push here first so that CI tests can run (you may need to configure a travis account to run on pushes to your fork...don't push to astropy without testing the changes first)
 + Since these changes are not done as a pull request you really, really should test them on your fork first!
-+ If  only change really is setting the release date you could *maybe* skip this step.
++ If the only change really is setting the release date you could *maybe* skip this step.
 
 **After tests pass push changes to the astropy github account:**
-+ To push the code changes on master:  ``git push -v https://github.com/astropy/ccdproc.git master:master``
-+ To push the new tag to master (please push *only* the tag for this release): ``git push -v https://github.com/astropy/ccdproc.git 2.1.0``
++ To push the code changes on main:  ``git push -v https://github.com/astropy/ccdproc.git main:main``
++ To push the new tag to main (please push *only* the tag for this release): ``git push -v https://github.com/astropy/ccdproc.git 2.1.0``
 + If you made a new branch, push that branch (the ``2.1.x`` branch in this example):  ``git push -v https://github.com/astropy/ccdproc.git 2.1.x:2.1.x``
 
 ## publishing on pypi
 
 Prior to doing this, check that the tar file will build appropriately and contains everything that you do want.  So run:
 
-+ `python setup.py sdist`
++ `python -m build`
 
-And then check the resultant tarfile. 
+And then check the resultant tarfile. If this fails you may need to install `build`.
 
 Assuming you have already registered the project on pypi, doing a release is really easy:
 
@@ -136,7 +136,7 @@ Prior to running this though, switch back to the commit that you have tagged for
 
 ## Update the conda package
 
-Open a pull request at the [conda-forge ccdproc feedstock](https://github.com/conda-forge/ccdproc-feedstock), updating the version and checksum, or wait for the auto-tick bot to open the PR and merge it.
+Open a pull request at the [conda-forge ccdproc feedstock](https://github.com/conda-forge/ccdproc-feedstock), updating the version and checksum, or wait for the auto-tick bot to open the PR.
 
 ## Generating docs for the new release on ReadTheDocs
 
